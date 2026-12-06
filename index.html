@@ -7,6 +7,127 @@
 <meta content="Weiqi Xiao’s academic profile, internships, research experience, competitions and blog." name="description"/>
 <title>Weiqi Xiao | Guangzhou University</title>
 <style>
+    :root {
+      color-scheme: light;
+      --ink: #333;
+      --muted: #666;
+      --rule: #e5e5e5;
+      --link: #222;
+      background: #fff;
+      color: var(--ink);
+      font: 17px/1.75 system-ui, "Microsoft YaHei", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--link); text-underline-offset: .25em; }
+
+    .page-width {
+      width: min(100% - 80px, 1260px);
+      margin-inline: auto;
+    }
+
+    .page-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: clamp(36px, 6vw, 72px);
+      padding-block: 44px 64px;
+    }
+
+    .profile {
+      align-self: start;
+      position: sticky;
+      top: 32px;
+    }
+
+    .portrait {
+      display: block;
+      width: min(100%, 192px);
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center 35%;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+    }
+
+    .profile-name {
+      margin: 14px 0 2px;
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .profile-affiliation {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .profile-link {
+      margin: 8px 0 0;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-team {
+      margin-top: 12px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-team p { margin: 0; }
+    .profile-team p + p { margin-top: 4px; }
+
+    main { min-width: 0; overflow-wrap: anywhere; }
+    main section { scroll-margin-top: 24px; }
+
+    h1, h2, h3 { line-height: 1.35; }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(27px, 2.8vw, 38px);
+    }
+
+    .intro p { margin: 0 0 14px; }
+    .intro p:last-child { margin-bottom: 0; }
+
+    .entry { margin-top: 32px; }
+    .entry h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 25px;
+    }
+
+    .internship + .internship { margin-top: 14px; }
+    .internship h3 { margin: 0; font-size: 17px; }
+    .entry-detail { margin: 3px 0 0; color: var(--muted); font-size: 15px; }
+    .experience-list { margin: 0; padding-inline-start: 1.35em; }
+    .experience-list li + li { margin-top: 8px; }
+
+    @media (max-width: 900px) {
+      .page-width { width: calc(100% - 48px); }
+      .page-layout { grid-template-columns: 156px minmax(0, 1fr); gap: 32px; }
+    }
+
+    @media (max-width: 680px) {
+      :root { font-size: 16px; }
+      .page-width { width: calc(100% - 36px); }
+      .page-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 24px 36px; }
+      .profile { position: static; display: flex; align-items: center; gap: 16px; }
+      .portrait { width: 100px; flex: none; }
+      .profile-name { margin-top: 0; }
+      h1 { font-size: 26px; }
+      .entry h2 { font-size: 22px; }
+    }
+  
+    .language-toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
+    .language-switcher { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
+    .language-switcher button { appearance: none; border: 0; border-radius: 5px; padding: 7px 13px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; line-height: 1.4; cursor: pointer; }
+    .language-switcher button[aria-pressed="true"] { color: #fff; background: var(--link); }
+    .language-switcher button:hover:not([aria-pressed="true"]) { background: #f2f2f2; color: var(--ink); }
+    .language-switcher button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    @media (max-width: 680px) { .language-toolbar { margin-bottom: 16px; } }
+
     .career-period, .career-chart-label { color: var(--muted); font-size: 14px; }
     .career-period { margin: 0; }
     .career-chart-label { margin: 20px 0 10px; }
