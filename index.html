@@ -7,126 +7,46 @@
 <meta content="Weiqi Xiao’s academic profile, internships, research experience, competitions and blog." name="description"/>
 <title>Weiqi Xiao | Guangzhou University</title>
 <style>
-    :root {
-      color-scheme: light;
-      --ink: #40464b;
-      --muted: #5e666d;
-      --rule: #e8eaec;
-      --link: #31597a;
-      background: #fff;
-      color: var(--ink);
-      font: 17px/1.75 system-ui, "Microsoft YaHei", sans-serif;
+    .career-period, .career-chart-label { color: var(--muted); font-size: 14px; }
+    .career-period { margin: 0; }
+    .career-chart-label { margin: 20px 0 10px; }
+    .career-plot { display: grid; grid-template-columns: 32px minmax(0, 1fr); }
+    .career-ticks { position: relative; height: 176px; color: var(--muted); font-size: 12px; }
+    .career-tick { position: absolute; right: 9px; transform: translateY(50%); font-variant-numeric: tabular-nums; }
+    .career-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; position: relative; padding-inline: 24px; }
+    .career-baseline { position: absolute; top: 176px; left: 0; right: 0; height: 1px; background: var(--rule); pointer-events: none; }
+    .career-year { appearance: none; border: 0; padding: 0; background: transparent; color: var(--ink); font: inherit; display: flex; flex-direction: column; align-items: center; width: 100%; cursor: pointer; }
+    .career-year:focus-visible, .career-more:focus-visible { outline: 2px solid #111; outline-offset: 4px; }
+    .career-bar-area { height: 176px; width: 100%; max-width: 82px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+    .career-bar { display: block; width: 100%; background: #c7c7c7; }
+    .career-year[aria-pressed="true"] .career-bar { background: #111; }
+    .career-value { font-size: 14px; padding-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .career-year-label { padding-top: 8px; font-size: 14px; }
+    .career-year[aria-pressed="true"] .career-year-label { font-weight: 700; }
+    .career-selected-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 24px; }
+    .career-selected-heading h3 { margin: 0; font-size: 20px; }
+    #wx-timeline-count { color: var(--muted); font-size: 14px; }
+    .career-records { margin-top: 20px; min-height: 64px; padding-left: 5px; }
+    .career-month-group { position: relative; border-left: 1px solid #ddd; padding: 0 0 23px 24px; }
+    .career-month-group:last-child { padding-bottom: 0; }
+    .career-month-group::before { content: ''; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: #222; }
+    .career-month-label { margin: 0; font-size: 16px; font-weight: 700; }
+    .career-month-tasks { list-style: none; padding: 0; margin: 6px 0 0; }
+    .career-record { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+    .career-record:last-child { border-bottom: 0; }
+    .career-record-title { font-size: 15px; overflow-wrap: anywhere; }
+    .career-kind { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+    .career-more { appearance: none; font: inherit; font-size: 14px; background: #111; color: #fff; border: 1px solid #111; border-radius: 5px; padding: 8px 14px; margin-top: 16px; cursor: pointer; }
+    .career-more:hover { background: #333; }
+    .career-more[hidden] { display: none; }
+    @media (max-width: 450px) {
+      .career-columns { padding-inline: 14px; gap: 20px; }
+      .career-month-group { padding-left: 18px; }
+    }
+    @media (pointer: coarse) {
+      .career-year, .career-more, .language-switcher button { min-height: 44px; }
     }
 
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; }
-    a { color: var(--link); text-underline-offset: .25em; }
-
-    .page-width {
-      width: min(100% - 80px, 1260px);
-      margin-inline: auto;
-    }
-
-    .page-layout {
-      display: grid;
-      grid-template-columns: 220px minmax(0, 1fr);
-      gap: clamp(36px, 6vw, 72px);
-      padding-block: 44px 64px;
-    }
-
-    .profile {
-      align-self: start;
-      position: sticky;
-      top: 32px;
-    }
-
-    .portrait {
-      display: block;
-      width: min(100%, 192px);
-      height: auto;
-      aspect-ratio: 1;
-      object-fit: cover;
-      object-position: center 35%;
-      border: 1px solid var(--rule);
-      border-radius: 50%;
-    }
-
-    .profile-name {
-      margin: 14px 0 2px;
-      font-size: 21px;
-      font-weight: 700;
-    }
-
-    .profile-affiliation {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .profile-link {
-      margin: 8px 0 0;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
-
-    .profile-team {
-      margin-top: 12px;
-      font-size: 14px;
-      overflow-wrap: anywhere;
-    }
-
-    .profile-team p { margin: 0; }
-    .profile-team p + p { margin-top: 4px; }
-
-    main { min-width: 0; overflow-wrap: anywhere; }
-    main section { scroll-margin-top: 24px; }
-
-    h1, h2, h3 { line-height: 1.35; }
-    h1 {
-      margin: 0 0 18px;
-      font-size: clamp(27px, 2.8vw, 38px);
-    }
-
-    .intro p { margin: 0 0 14px; }
-    .intro p:last-child { margin-bottom: 0; }
-
-    .entry { margin-top: 32px; }
-    .entry h2 {
-      margin: 0 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--rule);
-      font-size: 25px;
-    }
-
-    .internship + .internship { margin-top: 14px; }
-    .internship h3 { margin: 0; font-size: 17px; }
-    .entry-detail { margin: 3px 0 0; color: var(--muted); font-size: 15px; }
-    .experience-list { margin: 0; padding-inline-start: 1.35em; }
-    .experience-list li + li { margin-top: 8px; }
-
-    @media (max-width: 900px) {
-      .page-width { width: calc(100% - 48px); }
-      .page-layout { grid-template-columns: 156px minmax(0, 1fr); gap: 32px; }
-    }
-
-    @media (max-width: 680px) {
-      :root { font-size: 16px; }
-      .page-width { width: calc(100% - 36px); }
-      .page-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-block: 24px 36px; }
-      .profile { position: static; display: flex; align-items: center; gap: 16px; }
-      .portrait { width: 100px; flex: none; }
-      .profile-name { margin-top: 0; }
-      h1 { font-size: 26px; }
-      .entry h2 { font-size: 22px; }
-    }
-  
-    .language-toolbar { display: flex; justify-content: flex-end; margin-bottom: 20px; }
-    .language-switcher { display: inline-flex; padding: 3px; gap: 3px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; }
-    .language-switcher button { appearance: none; border: 0; border-radius: 5px; padding: 7px 13px; background: transparent; color: var(--muted); font: inherit; font-size: 14px; line-height: 1.4; cursor: pointer; }
-    .language-switcher button[aria-pressed="true"] { color: #fff; background: var(--link); }
-    .language-switcher button:hover:not([aria-pressed="true"]) { background: #f1f4f6; color: var(--ink); }
-    .language-switcher button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-    @media (max-width: 680px) { .language-toolbar { margin-bottom: 16px; } }
 </style>
 </head>
 <body>
@@ -154,6 +74,26 @@
 <h1 data-i18n="#wx-name" id="wx-name">Weiqi Xiao (Undergraduate, School of Cyberspace Security, Guangzhou University)</h1>
 <p data-i18n="#wx-intro p:nth-of-type(1)">Academic record: weighted average <strong>91.3/100</strong>, class rank <strong>3/148</strong>, <strong>CET-6: 560</strong>. Coursework: Probability Theory (100), Discrete Mathematics (99), Cryptography (98), Linear Algebra (97), Calculus I2 (95), Calculus I1 (92), Computer Networks (92), Computer Organization (92), Data Structures and Algorithms (88), and Operating Systems (87).</p>
 <p data-i18n="#wx-intro p:nth-of-type(2)">I currently lead the <strong>12-member undergraduate team in Professor Jianye Yang’s research group</strong>, participating in research and multiple <strong>AI Agent development</strong> projects. Together, our team members have contributed to: <strong>TCSVT</strong> (SCI Q1, under review), <strong>CVPR</strong> (CCF-A, under review), <strong>ICML</strong> (CCF-A, under review), <strong>CCPE</strong> (SCI Q4, first- and second-author papers, under review), 7 IEEE conference papers, 1 national invention patent, and 2 computer software copyrights.</p>
+</section><section aria-labelledby="wx-timeline-title" class="entry career-timeline" id="wx-timeline">
+<h2 id="wx-timeline-title">Timeline</h2>
+<p class="career-period" id="wx-timeline-period">2024.09 — 2026.12</p>
+<p class="career-chart-label" id="wx-timeline-chart-label">Activities by year</p>
+<div aria-label="Choose a year to view its monthly timeline" class="career-plot" id="wx-timeline-chart" role="group">
+<div aria-hidden="true" class="career-ticks"><span class="career-tick" style="bottom:0px">0</span><span class="career-tick" style="bottom:44px">5</span><span class="career-tick" style="bottom:88px">10</span><span class="career-tick" style="bottom:132px">15</span><span class="career-tick" style="bottom:176px">20</span></div>
+<div class="career-columns"><div aria-hidden="true" class="career-baseline"></div><button aria-controls="wx-timeline-records" aria-label="2024: 0 activities. View timeline." aria-pressed="false" class="career-year" data-timeline-year="2024" type="button">
+<span class="career-bar-area"><span class="career-value">0</span><span class="career-bar" style="height:0px"></span></span>
+<span class="career-year-label">2024</span>
+</button><button aria-controls="wx-timeline-records" aria-label="2025: 5 activities. View timeline." aria-pressed="false" class="career-year" data-timeline-year="2025" type="button">
+<span class="career-bar-area"><span class="career-value">5</span><span class="career-bar" style="height:44px"></span></span>
+<span class="career-year-label">2025</span>
+</button><button aria-controls="wx-timeline-records" aria-label="2026: 17 activities. View timeline." aria-pressed="true" class="career-year" data-timeline-year="2026" type="button">
+<span class="career-bar-area"><span class="career-value">17</span><span class="career-bar" style="height:149.6px"></span></span>
+<span class="career-year-label">2026</span>
+</button></div>
+</div>
+<div aria-atomic="true" aria-live="polite" class="career-selected-heading"><h3 id="wx-timeline-year">2026</h3><span id="wx-timeline-count">17 activities</span></div>
+<div aria-labelledby="wx-timeline-year" class="career-records" id="wx-timeline-records"><section class="career-month-group"><h4 class="career-month-label"><time datetime="2026-02">February</time></h4><ul class="career-month-tasks"><li class="career-record"><div class="career-record-title">PTRACE: Privacy-Preserving Temporal Relation Inference for Federated Event Sequence Forecasting (<strong>CCPE</strong>, SCI Q4, first author, under review, 2026.02-2026.11)</div><p class="career-kind">Research</p></li></ul></section><section class="career-month-group"><h4 class="career-month-label"><time datetime="2026-03">March</time></h4><ul class="career-month-tasks"><li class="career-record"><div class="career-record-title">Latent Preference Inference and Expert–Crowd Aggregation in Sequential Elimination (<strong>ICSP</strong>, second author, EI, 2026.03-2026.05)</div><p class="career-kind">Research</p></li></ul></section><section class="career-month-group"><h4 class="career-month-label"><time datetime="2026-05">May</time></h4><ul class="career-month-tasks"><li class="career-record"><div class="career-record-title">ContextReplay-AF: Context-Conditional Historical Replay with Effective Support for Training-Free Time-Series Forecasting (<strong>ISCIC</strong>, second author, EI, 2026.05-2026.7)</div><p class="career-kind">Research</p></li><li class="career-record"><div class="career-record-title">厦门海莱照明有限公司 | Enterprise Access Request Agent System | Agent Development Intern</div><p class="career-kind">Internship</p></li><li class="career-record"><div class="career-record-title">Guangzhou University Undergraduate Innovation Training Program — A Lingnan-Culture-Fidelity-Constrained Evaluation System for Large Language Model Value Alignment (University-Level Project, 2026.05)</div><p class="career-kind">Innovation project</p></li></ul></section></div>
+<button aria-controls="wx-timeline-records" aria-expanded="false" class="career-more" id="wx-timeline-more" type="button">Show all 17 activities</button>
 </section>
 <section aria-labelledby="wx-internship-title" class="entry" id="wx-internships">
 <h2 data-i18n="#wx-internship-title" id="wx-internship-title">Internships</h2>
@@ -239,6 +179,82 @@
   buttons.forEach(button => {
     button.addEventListener('click', () => setLanguage(button.dataset.language));
   });
+})();
+</script><script id="wx-timeline-data" type="application/json">{"labels": {"en": {"title": "Timeline", "period": "2024.09 — 2026.12", "chartLabel": "Activities by year", "chartAria": "Choose a year to view its monthly timeline", "yearHeading": "{year}", "count": "{count} activities", "yearButton": "{year}: {count} activities. View timeline.", "month": "{month}", "more": "Show all {count} activities", "less": "Show fewer", "research": "Research", "internship": "Internship", "competition": "Competition", "innovation": "Innovation project", "project": "Research project", "patent": "Invention patent", "software": "Software copyright"}, "zh": {"title": "成长时间轴", "period": "2024.09 — 2026.12", "chartLabel": "年度事项数", "chartAria": "选择年份，查看对应的月份时间轴", "yearHeading": "{year} 年", "count": "{count} 项", "yearButton": "{year} 年，{count} 项，查看时间轴", "month": "{month} 月", "more": "展开全年 {count} 项", "less": "收起", "research": "科研", "internship": "实习", "competition": "比赛", "innovation": "创新项目", "project": "科研项目", "patent": "发明专利", "software": "软件著作权"}, "zh-Hant": {"title": "成長時間軸", "period": "2024.09 — 2026.12", "chartLabel": "年度事項數", "chartAria": "選擇年份，查看對應的月份時間軸", "yearHeading": "{year} 年", "count": "{count} 項", "yearButton": "{year} 年，{count} 項，查看時間軸", "month": "{month} 月", "more": "展開全年 {count} 項", "less": "收起", "research": "科研", "internship": "實習", "competition": "比賽", "innovation": "創新項目", "project": "科研項目", "patent": "發明專利", "software": "軟件著作權"}}, "records": [{"id": "research-1", "year": 2026, "month": 7, "kind": "research", "titles": {"zh": "RecEdit: Directional Reconciliation for Flow-Based Image Editing（\u003cstrong>CVPR\u003c/strong> 会议，CCF-A，在投,2026.07-2026.11）", "en": "RecEdit: Directional Reconciliation for Flow-Based Image Editing (\u003cstrong>CVPR\u003c/strong>, CCF-A, under review, 2026.07-2026.11)", "zh-Hant": "RecEdit: Directional Reconciliation for Flow-Based Image Editing（\u003cstrong>CVPR\u003c/strong> 會議，CCF-A，在投,2026.07-2026.11）"}}, {"id": "research-2", "year": 2026, "month": 7, "kind": "research", "titles": {"zh": "ORION Persistent Procedural State Tracking for Online Video Step Grounding（\u003cstrong>TCSVT\u003c/strong> 期刊，SCI 一区，在投,2026.07-2026.12）", "en": "ORION Persistent Procedural State Tracking for Online Video Step Grounding (\u003cstrong>TCSVT\u003c/strong>, SCI Q1, under review, 2026.07-2026.12)", "zh-Hant": "ORION Persistent Procedural State Tracking for Online Video Step Grounding（\u003cstrong>TCSVT\u003c/strong> 期刊，SCI 一區，在投,2026.07-2026.12）"}}, {"id": "research-3", "year": 2026, "month": 2, "kind": "research", "titles": {"zh": "PTRACE: Privacy-Preserving Temporal Relation Inference for Federated Event Sequence Forecasting（\u003cstrong>CCPE\u003c/strong> 期刊，SCI 四区，一作，在投,2026.02-2026.11）", "en": "PTRACE: Privacy-Preserving Temporal Relation Inference for Federated Event Sequence Forecasting (\u003cstrong>CCPE\u003c/strong>, SCI Q4, first author, under review, 2026.02-2026.11)", "zh-Hant": "PTRACE: Privacy-Preserving Temporal Relation Inference for Federated Event Sequence Forecasting（\u003cstrong>CCPE\u003c/strong> 期刊，SCI 四區，一作，在投,2026.02-2026.11）"}}, {"id": "research-4", "year": 2026, "month": 9, "kind": "research", "titles": {"zh": "Efficient Fault-Tolerant Deep Learning Training through Weakly Consistent Checkpointing（\u003cstrong>CCPE\u003c/strong> 期刊，SCI 四区，二作，在投,2026.09-2026.11）", "en": "Efficient Fault-Tolerant Deep Learning Training through Weakly Consistent Checkpointing (\u003cstrong>CCPE\u003c/strong>, SCI Q4, second author, under review, 2026.09-2026.11)", "zh-Hant": "Efficient Fault-Tolerant Deep Learning Training through Weakly Consistent Checkpointing（\u003cstrong>CCPE\u003c/strong> 期刊，SCI 四區，二作，在投,2026.09-2026.11）"}}, {"id": "research-5", "year": 2026, "month": 7, "kind": "research", "titles": {"zh": "CAOA for Online Expert Adaptation under Preference Staleness（\u003cstrong>EIECS\u003c/strong> 会议，一作，EI，Best Paper Award,2026.07-2026.09）", "en": "CAOA for Online Expert Adaptation under Preference Staleness (\u003cstrong>EIECS\u003c/strong>, first author, EI, Best Paper Award, 2026.07-2026.09)", "zh-Hant": "CAOA for Online Expert Adaptation under Preference Staleness（\u003cstrong>EIECS\u003c/strong> 會議，一作，EI，Best Paper Award,2026.07-2026.09）"}}, {"id": "research-6", "year": 2026, "month": 8, "kind": "research", "titles": {"zh": "Hybrid-DRAS: Alarm-Authority Auditing and Decision-Preserving Response Reporting（\u003cstrong>ISRIMT\u003c/strong> 会议，一作，EI，Best Paper Award,2026.08-2026.10）", "en": "Hybrid-DRAS: Alarm-Authority Auditing and Decision-Preserving Response Reporting (\u003cstrong>ISRIMT\u003c/strong>, first author, EI, Best Paper Award, 2026.08-2026.10)", "zh-Hant": "Hybrid-DRAS: Alarm-Authority Auditing and Decision-Preserving Response Reporting（\u003cstrong>ISRIMT\u003c/strong> 會議，一作，EI，Best Paper Award,2026.08-2026.10）"}}, {"id": "research-7", "year": 2026, "month": 5, "kind": "research", "titles": {"zh": "ContextReplay-AF: Context-Conditional Historical Replay with Effective Support for Training-Free Time-Series Forecasting（\u003cstrong>ISCIC\u003c/strong> 会议，二作，EI,2026.05-2026.7）", "en": "ContextReplay-AF: Context-Conditional Historical Replay with Effective Support for Training-Free Time-Series Forecasting (\u003cstrong>ISCIC\u003c/strong>, second author, EI, 2026.05-2026.7)", "zh-Hant": "ContextReplay-AF: Context-Conditional Historical Replay with Effective Support for Training-Free Time-Series Forecasting（\u003cstrong>ISCIC\u003c/strong> 會議，二作，EI,2026.05-2026.7）"}}, {"id": "research-8", "year": 2026, "month": 3, "kind": "research", "titles": {"zh": "Latent Preference Inference and Expert–Crowd Aggregation in Sequential Elimination（\u003cstrong>ICSP\u003c/strong> 会议，二作，EI,2026.03-2026.05）", "en": "Latent Preference Inference and Expert–Crowd Aggregation in Sequential Elimination (\u003cstrong>ICSP\u003c/strong>, second author, EI, 2026.03-2026.05)", "zh-Hant": "Latent Preference Inference and Expert–Crowd Aggregation in Sequential Elimination（\u003cstrong>ICSP\u003c/strong> 會議，二作，EI,2026.03-2026.05）"}}, {"id": "research-9", "year": 2026, "month": 9, "kind": "research", "titles": {"zh": "HOP-GF: Horizon-Observable Endpoint Evidence for Selective Traffic Forecast Correction（\u003cstrong>SPCNC\u003c/strong> 会议，二作，EI,2026.09-2026.11）", "en": "HOP-GF: Horizon-Observable Endpoint Evidence for Selective Traffic Forecast Correction (\u003cstrong>SPCNC\u003c/strong>, second author, EI, 2026.09-2026.11)", "zh-Hant": "HOP-GF: Horizon-Observable Endpoint Evidence for Selective Traffic Forecast Correction（\u003cstrong>SPCNC\u003c/strong> 會議，二作，EI,2026.09-2026.11）"}}, {"id": "research-10", "year": 2026, "month": 10, "kind": "research", "titles": {"zh": "Clean-Anchor Soft Reweighting for Training-Free Few-Shot CLIP under Support-Label Noise（\u003cstrong>CISSE\u003c/strong> 会议，二作，EI,2026.10-2026.12）", "en": "Clean-Anchor Soft Reweighting for Training-Free Few-Shot CLIP under Support-Label Noise (\u003cstrong>CISSE\u003c/strong>, second author, EI, 2026.10-2026.12)", "zh-Hant": "Clean-Anchor Soft Reweighting for Training-Free Few-Shot CLIP under Support-Label Noise（\u003cstrong>CISSE\u003c/strong> 會議，二作，EI,2026.10-2026.12）"}}, {"id": "research-11", "year": 2026, "month": 10, "kind": "research", "titles": {"zh": "Eligibility-Aware Benchmarking Reveals the Accounting Illusion in Cloud Overcommitment（\u003cstrong>CISSE\u003c/strong> 会议，二作，EI,2026.10-2026.12）", "en": "Eligibility-Aware Benchmarking Reveals the Accounting Illusion in Cloud Overcommitment (\u003cstrong>CISSE\u003c/strong>, second author, EI, 2026.10-2026.12)", "zh-Hant": "Eligibility-Aware Benchmarking Reveals the Accounting Illusion in Cloud Overcommitment（\u003cstrong>CISSE\u003c/strong> 會議，二作，EI,2026.10-2026.12）"}}, {"id": "research-12", "year": 2025, "month": 7, "kind": "project", "titles": {"zh": "大规模流图上模式匹配分布式处理关键技术研究——杨建业教授课题组省部级项目（参与,2025.07-2026.06）", "en": "Key Technologies for Distributed Pattern Matching on Large-Scale Streaming Graphs — Provincial/Ministerial Research Project, Professor Jianye Yang’s Research Group (Participant, 2025.07-2026.06)", "zh-Hant": "大規模流圖上模式匹配分布式處理關鍵技術研究——楊建業教授課題組省部級項目（參與,2025.07-2026.06）"}}, {"id": "research-13", "year": 2025, "month": 12, "kind": "patent", "titles": {"zh": "一种基于二维本地差分隐私的多变量时间点过程分析方法（国家发明专利,2025.12-2026.02）", "en": "A Multivariate Temporal Point Process Analysis Method Based on Two-Dimensional Local Differential Privacy (National Invention Patent, 2025.12-2026.02)", "zh-Hant": "一種基于二維本地差分隱私的多變量時間點過程分析方法（國家發明專利,2025.12-2026.02）"}}, {"id": "research-14", "year": 2025, "month": 11, "kind": "software", "titles": {"zh": "量子算法模拟性能优化工具软件（计算机软件著作权,2025.11-2026.02）", "en": "Quantum Algorithm Simulation Performance Optimization Tool (Computer Software Copyright, 2025.11-2026.02)", "zh-Hant": "量子算法模擬性能優化工具軟件（計算機軟件著作權,2025.11-2026.02）"}}, {"id": "research-15", "year": 2026, "month": 7, "kind": "software", "titles": {"zh": "PaperAgent智能科研辅助平台软件V1.0（计算机软件著作权,2026.07-2026.10）", "en": "PaperAgent Intelligent Research Assistant Platform V1.0 (Computer Software Copyright, 2026.07-2026.10)", "zh-Hant": "PaperAgent智能科研輔助平臺軟件V1.0（計算機軟件著作權,2026.07-2026.10）"}}, {"id": "internship-1", "year": 2026, "month": 9, "kind": "internship", "titles": {"zh": "广州市华科尔科技股份有限公司 | 供应链多 Agent 运营智能系统 | Agent 开发实习生", "en": "广州市华科尔科技股份有限公司 | Multi-Agent Supply Chain Operations System | Agent Development Intern", "zh-Hant": "廣州市華科爾科技股份有限公司 | 供應鏈多 Agent 運營智能系統 | Agent 開發實習生"}}, {"id": "internship-2", "year": 2026, "month": 5, "kind": "internship", "titles": {"zh": "厦门海莱照明有限公司 |企业智能权限申请 Agent 系统 | Agent 开发实习生", "en": "厦门海莱照明有限公司 | Enterprise Access Request Agent System | Agent Development Intern", "zh-Hant": "廈門海萊照明有限公司 |企業智能權限申請 Agent 系統 | Agent 開發實習生"}}, {"id": "internship-3", "year": 2025, "month": 3, "kind": "internship", "titles": {"zh": "粤语语料库建设与大模型评测重点实验室 | AI-DimSum粤语语料库平台 | 全栈开发实习生 | \u003ca href=\"https://search.aidimsum.com/\">https://search.aidimsum.com/\u003c/a>", "en": "粤语语料库建设与大模型评测重点实验室 | AI-DimSum Cantonese Corpus Platform | Full-Stack Development Intern | \u003ca href=\"https://search.aidimsum.com/\">https://search.aidimsum.com/\u003c/a>", "zh-Hant": "粵語語料庫建設與大模型評測重點實驗室 | AI-DimSum粵語語料庫平臺 | 全棧開發實習生 | \u003ca href=\"https://search.aidimsum.com/\">https://search.aidimsum.com/\u003c/a>"}}, {"id": "award-1", "year": 2026, "month": 12, "kind": "competition", "titles": {"zh": "全球人工智能算法精英大赛—AI+软件创新赛道—PaperAgent（全国赛三等奖，2026.12）", "en": "Global Artificial Intelligence Algorithm Elite Competition — AI + Software Innovation Track — PaperAgent (Third Prize, National Finals, 2026.12)", "zh-Hant": "全球人工智能算法精英大賽—AI+軟件創新賽道—PaperAgent（全國賽三等獎，2026.12）"}}, {"id": "award-2", "year": 2026, "month": 5, "kind": "innovation", "titles": {"zh": "广州大学大学生创新训练项目——基于岭南文化忠实度约束的大模型价值观对齐评估系统（校级立项，2026.05）", "en": "Guangzhou University Undergraduate Innovation Training Program — A Lingnan-Culture-Fidelity-Constrained Evaluation System for Large Language Model Value Alignment (University-Level Project, 2026.05)", "zh-Hant": "廣州大學大學生創新訓練項目——基于嶺南文化忠實度約束的大模型價值觀對齊評估系統（校級立項，2026.05）"}}, {"id": "award-3", "year": 2025, "month": 5, "kind": "competition", "titles": {"zh": "“挑战杯”全国大学生课外学术科技作品竞赛——数盾联盟数据资产共享服务领航者（广州大学校赛铜奖，2025.05）", "en": "Challenge Cup National College Student Extracurricular Academic Science and Technology Competition — Shudun Alliance: A Data Asset Sharing Service Pioneer (Bronze Award, Guangzhou University, 2025.05)", "zh-Hant": "“挑戰杯”全國大學生課外學術科技作品競賽——數盾聯盟數據資產共享服務領航者（廣州大學校賽銅獎，2025.05）"}}, {"id": "award-4", "year": 2026, "month": 7, "kind": "competition", "titles": {"zh": "广州大学第二十届“挑战杯”竞赛——粤韵智标——基于大模型增量学习的多模态粤语语料库智能化构建平台（广州大学校赛一等奖，2026.07）", "en": "20th Guangzhou University Challenge Cup — Yueyun Zhibiao: An Intelligent Multimodal Cantonese Corpus Construction Platform Based on Incremental Learning of Large Language Models (First Prize, Guangzhou University, 2026.07)", "zh-Hant": "廣州大學第二十屆“挑戰杯”競賽——粵韻智標——基于大模型增量學習的多模態粵語語料庫智能化構建平臺（廣州大學校賽一等獎，2026.07）"}}], "years": [2024, 2025, 2026], "defaultYear": 2026}</script><script>(() => {
+  'use strict';
+  const root = document.getElementById('wx-timeline');
+  const data = JSON.parse(document.getElementById('wx-timeline-data').textContent);
+  const yearButtons = [...root.querySelectorAll('[data-timeline-year]')];
+  const languageButtons = [...document.querySelectorAll('[data-language]')];
+  const list = root.querySelector('#wx-timeline-records');
+  const more = root.querySelector('#wx-timeline-more');
+  let selectedYear = data.defaultYear;
+  let language = 'en';
+  let expanded = false;
+  const format = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => String(values[key]));
+
+  function render() {
+    const labels = data.labels[language];
+    const items = data.records.filter(item => item.year === selectedYear).sort((a, b) => a.month - b.month);
+    const months = [...new Set(items.map(item => item.month))];
+    root.querySelector('#wx-timeline-title').textContent = labels.title;
+    root.querySelector('#wx-timeline-period').textContent = labels.period;
+    root.querySelector('#wx-timeline-chart-label').textContent = labels.chartLabel;
+    root.querySelector('#wx-timeline-chart').setAttribute('aria-label', labels.chartAria);
+    root.querySelector('#wx-timeline-year').textContent = format(labels.yearHeading, {year: selectedYear});
+    root.querySelector('#wx-timeline-count').textContent = format(labels.count, {count: items.length});
+    yearButtons.forEach(button => {
+      const year = Number(button.dataset.timelineYear);
+      const count = data.records.filter(item => item.year === year).length;
+      button.setAttribute('aria-pressed', String(year === selectedYear));
+      button.setAttribute('aria-label', format(labels.yearButton, {year, count}));
+    });
+    list.replaceChildren();
+    (expanded ? months : months.slice(0, 3)).forEach(month => {
+      const group = document.createElement('section');
+      group.className = 'career-month-group';
+      const heading = document.createElement('h4');
+      heading.className = 'career-month-label';
+      const time = document.createElement('time');
+      time.dateTime = `${selectedYear}-${String(month).padStart(2, '0')}`;
+      time.textContent = language === 'en'
+        ? new Intl.DateTimeFormat('en', {month: 'long', timeZone: 'UTC'}).format(new Date(Date.UTC(selectedYear, month - 1, 1)))
+        : format(labels.month, {month: String(month).padStart(2, '0')});
+      heading.append(time);
+      const tasks = document.createElement('ul');
+      tasks.className = 'career-month-tasks';
+      items.filter(item => item.month === month).forEach(item => {
+        const row = document.createElement('li');
+        row.className = 'career-record';
+        const title = document.createElement('div');
+        title.className = 'career-record-title';
+        title.innerHTML = item.titles[language];
+        const kind = document.createElement('p');
+        kind.className = 'career-kind';
+        kind.textContent = labels[item.kind];
+        row.append(title, kind);
+        tasks.append(row);
+      });
+      group.append(heading, tasks);
+      list.append(group);
+    });
+    more.hidden = months.length <= 3;
+    more.textContent = expanded ? labels.less : format(labels.more, {count: items.length});
+    more.setAttribute('aria-expanded', String(expanded));
+  }
+
+  yearButtons.forEach(button => button.addEventListener('click', () => {
+    selectedYear = Number(button.dataset.timelineYear);
+    expanded = false;
+    render();
+  }));
+  languageButtons.forEach(button => button.addEventListener('click', () => {
+    if (!Object.prototype.hasOwnProperty.call(data.labels, button.dataset.language)) return;
+    language = button.dataset.language;
+    render();
+  }));
+  more.addEventListener('click', () => { expanded = !expanded; render(); });
+  render();
 })();
 </script></body>
 </html>
